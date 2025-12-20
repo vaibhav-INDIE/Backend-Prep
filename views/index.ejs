@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <div class="w-full min-h-screen bg-zinc-900 flex items-start justify-center py-10">
+
+    <div class="w-full max-w-md flex flex-col gap-8">
+
+      <!-- Form -->
+      <div class="bg-zinc-800 p-6 rounded-xl shadow-lg">
+        <form class="flex flex-col gap-4" action="/create" method="post">
+          <input 
+            type="text" 
+            name="title"
+            placeholder="Title goes here"
+            required
+            class="w-full p-3 rounded bg-zinc-700 text-white placeholder-zinc-400 outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+
+          <textarea 
+            name="details"
+            placeholder="Write your task details here"
+            required
+            class="w-full p-3 rounded resize-none bg-zinc-700 text-white placeholder-zinc-400 outline-none focus:ring-2 focus:ring-indigo-500"
+            rows="4"
+          ></textarea>
+
+          <input 
+            type="submit" 
+            value="Create Task"
+            class="bg-indigo-600 hover:bg-indigo-700 cursor-pointer text-white font-semibold py-2 rounded transition"
+          />
+        </form>
+      </div>
+
+      <!-- Tasks Section -->
+      <div class="tasks flex gap-3 flex-wrap">
+
+        <% if (files && files.length > 0) { %>
+
+          <% files.forEach(function(file) { %>
+            <div class="task bg-zinc-800 p-5 rounded-xl shadow-md w-full">
+              <h1 class="text-white text-2xl font-bold tracking-tight">
+                <%= file.replace('.txt', '') %>
+              </h1>
+
+              <a 
+                href="/files/<%= file %>" 
+                class="text-indigo-400 inline-block mt-2"
+              >
+                Read More
+              </a>
+            </div>
+          <% }) %>
+
+        <% } else { %>
+
+          <div class="bg-zinc-800 p-5 rounded-xl shadow-md w-full text-center">
+            <p class="text-zinc-400 text-lg">
+              No task there
+            </p>
+          </div>
+
+        <% } %>
+
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
